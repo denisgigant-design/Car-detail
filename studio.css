@@ -53,3 +53,19 @@ html{scrollbar-width:auto;scrollbar-color:#32505c #080d10}html::-webkit-scrollba
 }
 @media(orientation:landscape) and (max-height:510px){.depth-title{top:65px}.depth-title h1{font-size:16svh}.depth-art{width:150svh;top:53%}.enhanced .scene-screen .hero-copy,.enhanced .polish-screen .scene-heading{bottom:48px;width:min(310px,40vw)}.scene-screen .glass-panel h2{font-size:2rem}}
 @media(prefers-reduced-motion:reduce){.studio-atmos{display:none}.material-card{transform:none!important;transition:none}}
+
+/* Screenshot review fixes: let the complete subject breathe in wide frames. */
+@media (min-width:741px) and (orientation:landscape) and (min-height:511px){
+ .depth-title{top:clamp(78px,11svh,120px)}
+ .depth-title h1{font-size:clamp(70px,min(9.2vw,15svh),150px);line-height:.75}
+ .depth-art{width:min(96vw,125svh,1480px);top:63%}
+ .enhanced .sequence .scene-screen .hero-media,.enhanced .sequence .scene-screen .scene-image{inset:calc(var(--header) + 1svh) 0 auto;height:70svh}
+ .enhanced .sequence .scene-screen .film-media img,.enhanced .sequence .scene-screen .film-media video{object-fit:contain}
+ .enhanced .sequence .scene-screen .film-media{mask-image:linear-gradient(transparent,black 3%,black 94%,transparent)}
+ .enhanced .scene-screen .hero-copy,.enhanced .polish-screen .scene-heading{bottom:42px;width:min(470px,43vw)}
+ .scene-screen .glass-panel{padding:9px 17px}
+ .scene-screen .glass-panel h2{font-size:clamp(2rem,3.3vw,3.5rem)}
+ .scene-screen .annotation,.polish-screen .scene-heading>p:last-child{margin-top:7px;line-height:1.35}
+ .scene-screen .hotspot{margin-top:9px}
+ .enhanced .polish-screen figcaption{bottom:-17px}
+}
