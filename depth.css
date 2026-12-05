@@ -4,7 +4,7 @@
 .depth-intro{position:relative;overflow:clip;isolation:isolate;min-height:100svh;background:var(--depth-bg);color:#eaf5fa;scroll-margin-top:0}
 .depth-stage{height:100svh;min-height:480px;position:relative;isolation:isolate;overflow:hidden}
 .depth-ambient{position:absolute;inset:0;background:radial-gradient(ellipse at 42% 52%,#093c56 0,transparent 55%),radial-gradient(ellipse at 87% 65%,#07506b55,transparent 45%),linear-gradient(180deg,#02070d,#061c29 60%,#03090e);z-index:0}
-.depth-art{position:absolute;left:50%;top:54%;width:min(106vw,calc(155svh),1600px);aspect-ratio:830/463;transform:translate3d(-50%,calc(-50% + var(--depth-y,0px)),0);pointer-events:none}
+.depth-art{position:absolute;left:50%;top:60%;width:min(102vw,130svh,1500px);aspect-ratio:830/463;transform:translate3d(-50%,calc(-50% + var(--depth-y,0px)),0);pointer-events:none}
 .depth-art svg{display:block;width:100%;height:100%;overflow:visible}
 .depth-back{z-index:1;mask-image:radial-gradient(ellipse 75% 72% at 50% 49%,#000 55%,transparent 100%)}
 .depth-floor{z-index:2;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
@@ -52,7 +52,7 @@
 .compare-tag.before{left:16px}.compare-tag.after{right:16px}
 .compare-footer{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:#a9c5d1;font:500 10px/1.4 var(--mono);letter-spacing:.1em}
 @media (orientation:portrait),(max-width:740px){
- .depth-stage{min-height:500px}.depth-art{width:118vw;top:52%}.depth-title{top:clamp(105px,17svh,180px)}.depth-title h1{font-size:clamp(70px,17vw,126px)}.depth-footer{align-items:flex-start;flex-direction:column;gap:20px;bottom:35px}.depth-footer p{max-width:26ch}.depth-scroll span{width:42px;height:42px}
+ .depth-stage{min-height:500px}.depth-art{width:110vw;top:52%}.depth-title{top:clamp(105px,17svh,180px)}.depth-title h1{font-size:clamp(70px,17vw,126px)}.depth-footer{align-items:flex-start;flex-direction:column;gap:20px;bottom:35px}.depth-footer p{max-width:26ch}.depth-scroll span{width:42px;height:42px}
  .depth-chapter-inner,.depth-chapter.interior .depth-chapter-inner{grid-template-columns:1fr;min-height:auto;gap:26px;padding-block:70px 82px}.depth-chapter{min-height:auto}.depth-chapter .scene-image{order:-1}.depth-chapter .scene-heading h2{font-size:clamp(3rem,10vw,5.5rem)}.chapter-number{top:25%;font-size:60vw}.depth-closing .closing-grid{min-height:auto;padding-block:65px}.compare-tag{top:8px;padding:6px 8px}.compare-tag.before{left:8px}.compare-tag.after{right:8px}.compare-divider span{width:38px;height:38px}
 }
 @media (orientation:landscape) and (max-height:510px){.depth-stage{min-height:360px}.depth-title{top:58px}.depth-title h1{font-size:clamp(56px,18svh,120px)}.depth-art{top:54%;width:min(90vw,175svh)}.depth-footer{bottom:12px}.depth-footer p{display:none}.depth-scroll span{width:36px;height:36px}.depth-chapter-inner{min-height:95svh;padding-block:65px}}
