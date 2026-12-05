@@ -1,0 +1,36 @@
+
+/* Choreography: the same film becomes five distinct, pinned editorial scenes. */
+.story{--shot-zoom:.94;--shot-x:0%;--shot-y:3%;--shot-focus:0;--base-y:4svh}
+.story .film-inner{transform:translate3d(var(--shot-x),calc(var(--base-y) + var(--shot-y)),0) scale(var(--shot-zoom));transform-origin:50% 50%;will-change:transform}
+.story-stage:after{background:linear-gradient(180deg,#03090f 0%,#03090fb0 13%,#03090f13 34%,transparent 55%,#03090f25 73%,#03090f 100%)}
+.story[data-beat="1"] .story-stage:after,.story[data-beat="2"] .story-stage:after{background:linear-gradient(180deg,#03090fe8,#03090f33 35%,transparent 62%,#03090fe8),linear-gradient(90deg,transparent 50%,#03090f55)}
+.story[data-beat="3"] .story-stage:after,.story[data-beat="4"] .story-stage:after{background:linear-gradient(180deg,#03090fdd,#03090f38 32%,transparent 60%,#03090fe8)}
+.story-top .story-aside{display:none}.story-top{display:block}.story-copy{max-width:65%;width:max-content}.story-copy h1{font-size:clamp(4rem,min(10vw,15svh),11rem)}
+.story[data-beat="1"] .story-copy,.story[data-beat="2"] .story-copy{margin-left:auto;text-align:right}.story[data-beat="1"] .story-copy .eyebrow,.story[data-beat="2"] .story-copy .eyebrow{justify-content:flex-end}
+.story[data-beat="3"] .story-copy h1,.story[data-beat="4"] .story-copy h1{font-size:clamp(4rem,min(9vw,13svh),9rem)}
+.film-chapters{position:absolute;inset:0;z-index:5;pointer-events:none}
+.film-chapter{position:absolute;right:var(--gutter);bottom:clamp(105px,15svh,155px);width:min(270px,27vw);padding:16px 0 0 17px;border-left:1px solid #9ce5f280;color:#c9dce4;pointer-events:auto;background:linear-gradient(90deg,#03090f8a,transparent);text-shadow:0 2px 8px #000}
+.film-chapter[hidden]{display:none}
+.film-chapter .chapter-tag{color:#d8f4fb;font-size:.73rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px}
+.film-chapter>p:not(.chapter-tag){font-size:.87rem;line-height:1.55}
+.film-chapter a{display:inline-flex;align-items:center;gap:14px;font-size:.75rem;font-weight:700;color:#9ce8fa;padding-block:10px;min-height:44px}
+.film-chapter a span{font-size:1.1rem}
+.chapter-rule{width:26px;height:2px;background:#39d5ff;box-shadow:0 0 14px #39d5ff66;position:absolute;top:0;left:0}
+.film-chapter[data-chapter="1"],.film-chapter[data-chapter="2"]{right:auto;left:var(--gutter)}
+.film-focus{position:absolute;z-index:3;left:50%;top:52%;width:clamp(90px,18vw,220px);aspect-ratio:1.5;transform:translate(-50%,-50%);opacity:calc(var(--shot-focus)*.65);pointer-events:none}
+.film-focus i{position:absolute;width:18px;height:18px;border:1px solid #b2ebfa}
+.film-focus i:nth-child(1){top:0;left:0;border-bottom:0;border-right:0}.film-focus i:nth-child(2){top:0;right:0;border-bottom:0;border-left:0}.film-focus i:nth-child(3){bottom:0;left:0;border-top:0;border-right:0}.film-focus i:nth-child(4){bottom:0;right:0;border-top:0;border-left:0}
+.story[data-beat="0"] .film-focus,.story[data-beat="4"] .film-focus{opacity:0}
+.story .mobile-description{display:none}
+@media(max-width:780px) and (orientation:portrait){
+ .story{--base-y:-1svh}.story .film-inner{width:100vw}
+ .story-top{top:calc(var(--header) + clamp(24px,6svh,64px))}.story-copy{max-width:100%;width:auto}.story-copy h1,.story[data-beat="3"] .story-copy h1,.story[data-beat="4"] .story-copy h1{font-size:clamp(3.2rem,14vw,6.2rem)}
+ .story[data-beat="1"] .story-copy,.story[data-beat="2"] .story-copy{text-align:left;margin-left:0}.story[data-beat="1"] .story-copy .eyebrow,.story[data-beat="2"] .story-copy .eyebrow{justify-content:flex-start}
+ .film-chapter,.film-chapter[data-chapter="1"],.film-chapter[data-chapter="2"]{left:var(--gutter);right:var(--gutter);bottom:clamp(102px,16svh,155px);width:auto;max-width:310px;padding:8px 0 0 12px;background:linear-gradient(90deg,#03090fce,transparent)}
+ .film-chapter .chapter-tag{font-size:.62rem;margin-bottom:4px}.film-chapter>p:not(.chapter-tag){font-size:.8rem;max-width:32ch}.film-chapter a{font-size:.72rem;padding-block:6px;min-height:44px}
+ .film-focus{width:30vw;top:49%}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .story{--base-y:0svh}.story-copy h1,.story[data-beat="3"] .story-copy h1,.story[data-beat="4"] .story-copy h1{font-size:clamp(2.5rem,12svh,4rem)}.film-chapter{bottom:42px;width:185px;padding:6px 0 0 10px}.film-chapter .chapter-tag{font-size:.55rem;margin-bottom:3px}.film-chapter>p:not(.chapter-tag){display:none}.film-chapter a{min-height:30px;font-size:.65rem;padding:4px 0}.film-focus{width:90px}
+}
+@media(prefers-reduced-motion:reduce){.story .film-inner{transform:none!important;will-change:auto}.film-focus{display:none}}
