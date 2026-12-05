@@ -8,13 +8,16 @@
   <meta property="og:title" content="Greg’s Details | High-end car detailing">
   <meta property="og:description" content="Exterior wash, interior care, paint correction and headlight restoration. Explore the details.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="closing_hero.webp">
+  <meta property="og:image" content="https://denisgigant-design.github.io/Car-detail/closing_hero.webp">
+  <meta property="og:url" content="https://denisgigant-design.github.io/Car-detail/">
   <title>Greg’s Details | High-end car detailing</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%23080d10%27 d=%27M0 0h24v24H0z%27/%3E%3Cpath fill=%27%2352d7f8%27 d=%27M7 7h10v10H7z%27/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
   <link rel="stylesheet" href="depth.css?v=1">
   <script src="depth.js?v=1" defer></script>
+  <link rel="stylesheet" href="studio.css?v=2">
+  <script src="studio.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#services">Skip to services</a>
@@ -40,21 +43,21 @@
       <svg viewBox="0 0 830 463"><defs><linearGradient id="floor-fade" x2="0" y2="1"><stop offset="0" stop-color="black"/><stop offset=".83" stop-color="black"/><stop offset=".91" stop-color="white"/><stop offset="1" stop-color="white"/></linearGradient><mask id="floor-mask"><rect width="830" height="463" fill="url(#floor-fade)"/></mask></defs><g mask="url(#floor-mask)"><image href="closing_hero.webp" width="830" height="463" preserveAspectRatio="none"/></g></svg>
     </div>
     <div class="depth-title" data-parallax-layer="3">
-      <p class="eyebrow"><span>01</span> / AUTOMOTIVE DETAILING</p>
+      <p class="eyebrow">Precision automotive care</p>
       <h1 id="depth-title">BEYOND<br><span>THE SURFACE.</span></h1>
     </div>
     <div class="depth-art depth-car" data-parallax-layer="4">
       <svg viewBox="0 0 830 463" role="img" aria-label="Black Mercedes S-Class in a cyan-lit detailing studio"><defs><clipPath id="car-cut"><path d="M63 200 L67 180 Q72 161 82 153 L111 115 Q147 77 191 64 Q226 53 273 52 L360 51 Q456 52 501 74 Q544 97 575 128 L610 139 Q675 138 733 161 Q759 170 775 188 L790 217 L799 247 L801 287 L795 321 L782 337 L713 349 L621 360 L470 371 Q447 389 409 393 Q365 396 337 370 Q321 353 311 335 L131 286 Q119 304 100 306 Q80 305 75 279 L65 247 Z"/></clipPath></defs><g clip-path="url(#car-cut)"><image href="closing_hero.webp" width="830" height="463" preserveAspectRatio="none"/></g></svg>
     </div>
-    <div class="depth-vignette" aria-hidden="true"></div>
-    <div class="depth-footer"><div><span class="depth-kicker">GREG’S DETAILS / THE EXPERIENCE</span><p>Every surface. Every reflection. Every detail.</p></div><a class="depth-scroll" href="#cinematic-tour">Explore the detail <span aria-hidden="true">↓</span></a></div>
+    <canvas class="studio-atmos" aria-hidden="true"></canvas><div class="depth-vignette" aria-hidden="true"></div>
+    <div class="depth-footer"><div><span class="depth-kicker">Greg’s Details</span><p>Every surface. Every reflection. Every detail.</p></div><a class="depth-scroll" href="#cinematic-tour">Explore the detail <span aria-hidden="true">↓</span></a></div>
     <div class="depth-fade" aria-hidden="true"></div>
   </div>
 </section>
     <div class="sequence">
     <section id="cinematic-tour" class="hero film-scroll" data-film="rear-orbit" aria-label="Greg’s Details cinematic introduction">
       <div class="hero-stage shell scene-screen orbit-screen">
-        <canvas class="surround" width="224" height="128" aria-hidden="true"></canvas>
+        <canvas class="surround" width="224" height="128" aria-hidden="true"></canvas><canvas class="studio-atmos" aria-hidden="true"></canvas>
         <div class="hero-media">
           <div class="film-media">
             <picture class="film-poster">
@@ -70,27 +73,27 @@
           <div class="chapters">
             <div class="chapter glass-panel">
               <p class="eyebrow">Greg’s Details</p>
-              <h2>Explore the detail.</h2>
-              <p class="annotation">Tour the car from rear to front. Select a marker to see the work up close.</p>
+              <h2>Clarity in every line.</h2>
+              <p class="annotation">Look closely at the rear lamps. Explore the work behind a clearer finish.</p>
               <button class="hotspot" data-service="lamp-dialog" aria-haspopup="dialog">Headlight &amp; taillight restoration</button>
             </div>
             <div class="chapter glass-panel">
-              <p class="eyebrow">Cabin care</p><h2>Inside the cabin.</h2>
+              <p class="eyebrow">Cabin care</p><h2>Where you feel the detail.</h2>
               <button class="hotspot" data-service="cabin-dialog" aria-haspopup="dialog">Interior detailing</button>
             </div>
             <div class="chapter glass-panel">
-              <p class="eyebrow">Paint correction</p><h2>Across the bonnet.</h2>
+              <p class="eyebrow">Paint correction</p><h2>Follow the reflection.</h2>
               <a class="hotspot" href="#paint">Paint polishing</a>
             </div>
           </div>
         </div>
-        <div class="hero-rail" aria-hidden="true"><span>SCROLL TO EXPLORE</span><span class="track"><i></i></span><span class="film-number">01 / 03</span></div>
+        <div class="hero-rail" aria-hidden="true"><span>SCROLL TO EXPLORE</span><span class="track"><i></i></span><span class="film-number"></span></div>
       </div>
     </section>
 
       <section class="paint-scroll film-scroll" id="paint" aria-labelledby="paint-title" data-film="bonnet">
         <div class="paint-stage shell scene-screen polish-screen">
-          <canvas class="surround" width="224" height="128" aria-hidden="true"></canvas>
+          <canvas class="surround" width="224" height="128" aria-hidden="true"></canvas><canvas class="studio-atmos" aria-hidden="true"></canvas>
           <div class="scene-heading glass-panel">
             <p class="eyebrow">Paint correction</p>
             <h2 id="paint-title">Read the<br>reflection.</h2>
@@ -110,11 +113,12 @@
         </div>
       </section>
     </div>
+    <section class="studio-impact shell"><p class="eyebrow">The difference is in the finish</p><h2>Care you can see.<br><span>Detail you can feel.</span></h2><p>From the first wash to the final reflection, attention to the small things changes the way the whole car looks.</p></section>
     <section class="paint-section" aria-label="Before and after paint correction">
       <div class="depth-comparison shell"><div class="comparison-intro"><p class="eyebrow">Paint correction / before &amp; after</p><h2>See the difference.</h2><p>Drag the slider to reveal the change in the reflection.</p></div><div class="compare-frame"><img src="polish_before.webp" width="1280" height="720" loading="lazy" alt="Paintwork before correction, with visible swirl marks"><img class="compare-after" src="polish_after.webp" width="1280" height="720" loading="lazy" alt="Paintwork after correction, with clearer reflections"><span class="compare-tag before">BEFORE</span><span class="compare-tag after">AFTER</span><div class="compare-divider" aria-hidden="true"><span>‹ ›</span></div><input class="compare-input" type="range" min="0" max="100" value="50" aria-label="Reveal paint correction before and after"></div><div class="compare-footer"><span>VISIBLE SWIRL MARKS</span><span>CLEARER REFLECTION</span></div></div>
     </section>
 
-    <section data-parallax-layers data-depth-mode="chapter" class="scene depth-chapter exterior" id="services" aria-labelledby="exterior-title"><div class="chapter-ambient" data-parallax-layer="1" aria-hidden="true"></div><div class="chapter-number" data-parallax-layer="2" aria-hidden="true">01</div><div class="depth-chapter-inner shell">
+    <section data-parallax-layers data-depth-mode="chapter" class="scene depth-chapter exterior" id="services" aria-labelledby="exterior-title"><div class="chapter-ambient" data-parallax-layer="1" aria-hidden="true"></div><div class="chapter-number" data-parallax-layer="2" aria-hidden="true">WASH</div><div class="depth-chapter-inner shell">
       <div class="scene-heading" data-parallax-layer="3">
         <p class="eyebrow">Exterior wash</p>
         <h2 id="exterior-title">Start at<br>the surface.</h2>
@@ -124,9 +128,9 @@
         <img src="exterior_wash.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Foam and a wash mitt at work on dark bodywork under cyan studio lights">
         <figcaption>Exterior wash illustration</figcaption>
       </figure>
-    </div><div class="chapter-index" aria-hidden="true">01 / EXTERIOR</div></section>
+    </div><div class="chapter-index" aria-hidden="true">EXTERIOR</div></section>
 
-    <section data-parallax-layers data-depth-mode="chapter" class="scene depth-chapter interior" id="interior" aria-labelledby="interior-title"><div class="chapter-ambient" data-parallax-layer="1" aria-hidden="true"></div><div class="chapter-number" data-parallax-layer="2" aria-hidden="true">02</div><div class="depth-chapter-inner shell">
+    <section data-parallax-layers data-depth-mode="chapter" class="scene depth-chapter interior" id="interior" aria-labelledby="interior-title"><div class="chapter-ambient" data-parallax-layer="1" aria-hidden="true"></div><div class="chapter-number" data-parallax-layer="2" aria-hidden="true">CARE</div><div class="depth-chapter-inner shell">
       <figure class="scene-image" data-parallax-layer="4">
         <img src="interior_detail.webp" width="830" height="465" loading="lazy" decoding="async" alt="Pale stitched seats, center console and dashboard in a dark luxury cabin">
         <figcaption>Interior care illustration</figcaption>
@@ -136,9 +140,9 @@
         <h2 id="interior-title">Where you<br>feel the detail.</h2>
         <p>The cabin is the part of the car you live with. Interior care brings attention to the surfaces you sit on, reach for and touch on every drive.</p><button class="hotspot" data-service="cabin-dialog" aria-haspopup="dialog">Explore cabin care</button>
       </div>
-    </div><div class="chapter-index" aria-hidden="true">02 / INTERIOR</div></section>
+    </div><div class="chapter-index" aria-hidden="true">INTERIOR</div></section>
 
-    <section data-parallax-layers data-depth-mode="chapter" class="scene depth-chapter lights" id="lights" aria-labelledby="lights-title"><div class="chapter-ambient" data-parallax-layer="1" aria-hidden="true"></div><div class="chapter-number" data-parallax-layer="2" aria-hidden="true">03</div><div class="depth-chapter-inner shell">
+    <section data-parallax-layers data-depth-mode="chapter" class="scene depth-chapter lights" id="lights" aria-labelledby="lights-title"><div class="chapter-ambient" data-parallax-layer="1" aria-hidden="true"></div><div class="chapter-number" data-parallax-layer="2" aria-hidden="true">LIGHT</div><div class="depth-chapter-inner shell">
       <div class="scene-heading" data-parallax-layer="3">
         <p class="eyebrow">Headlight restoration</p>
         <h2 id="lights-title">Clarity up front.</h2>
@@ -148,18 +152,20 @@
         <img src="headlight_restoration.webp" width="830" height="345" loading="lazy" decoding="async" alt="Split illustration of a hazy headlight lens and a clear lens">
         <figcaption><span>Before</span><span>After</span></figcaption>
       </figure>
-    </div><div class="chapter-index" aria-hidden="true">03 / RESTORATION</div></section>
+    </div><div class="chapter-index" aria-hidden="true">RESTORATION</div></section>
 
-    <section class="closing depth-closing" data-parallax-layers data-depth-mode="chapter" aria-labelledby="closing-title"><div class="chapter-ambient" data-parallax-layer="1" aria-hidden="true"></div><div class="chapter-number" data-parallax-layer="2" aria-hidden="true">04</div>
+<section class="studio-materials" aria-labelledby="materials-title"><div class="shell materials-inner"><div class="materials-head"><p class="eyebrow">Craft &amp; materials</p><h2 id="materials-title">Nothing overlooked.</h2><p>Look beyond the surface: the stitching, the lens, the paint and the places that collect dirt.</p></div><div class="materials-grid"><figure class="material-card material-large" data-tilt><img src="seat-seams.webp" alt="Soft detailing brush on stitched leather" loading="lazy"><figcaption>Care for the smallest seams</figcaption></figure><figure class="material-card" data-tilt><img src="cabin-tools.webp" alt="Tools used in cabin detailing" loading="lazy"><figcaption>Tools for the hard-to-reach places</figcaption></figure><figure class="material-card" data-tilt><img src="tail-clean.webp" alt="Clean rear lamp detail" loading="lazy"><figcaption>Defined lines and clearer lenses</figcaption></figure></div></div></section>
+    <section class="closing depth-closing" data-parallax-layers data-depth-mode="chapter" aria-labelledby="closing-title"><div class="chapter-ambient" data-parallax-layer="1" aria-hidden="true"></div><div class="chapter-number" data-parallax-layer="2" aria-hidden="true">FINISH</div>
       <div class="shell closing-grid">
         <img data-parallax-layer="4" src="closing_hero.webp" width="830" height="463" loading="lazy" decoding="async" alt="Full black Mercedes S-Class in a reflective studio with cyan lights">
         <div class="scene-heading" data-parallax-layer="3">
           <p class="eyebrow">Greg’s Details</p>
-          <h2 id="closing-title">Take a<br>closer look.</h2>
-          <a class="button" href="#services">Explore the services <span aria-hidden="true">↗</span></a>
+          <h2 id="closing-title">Every surface<br>matters.</h2>
+          <a class="button" href="#detail-plan">Build your detail plan <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
+<section class="studio-brief" id="detail-plan" aria-labelledby="plan-title"><div class="shell brief-inner"><div class="brief-intro"><p class="eyebrow">Your vehicle. Your priorities.</p><h2 id="plan-title">Build your<br>detail plan.</h2><p>Choose the areas you want to focus on. Create a brief you can save and share when arranging your detailing service.</p><div class="brief-audience"><span>For daily drivers</span><span>For cherished cars</span><span>For a fresh start</span></div></div><form class="brief-form"><fieldset><legend>Select your services</legend><label class="brief-option"><input type="checkbox" name="service" value="Exterior wash" checked><span><strong>Exterior wash</strong><small>Bodywork, edges and surface grime</small></span><i aria-hidden="true"></i></label><label class="brief-option"><input type="checkbox" name="service" value="Interior detailing"><span><strong>Interior detailing</strong><small>Seats, carpets and cabin surfaces</small></span><i aria-hidden="true"></i></label><label class="brief-option"><input type="checkbox" name="service" value="Paint correction"><span><strong>Paint correction</strong><small>Swirl marks and reflections</small></span><i aria-hidden="true"></i></label><label class="brief-option"><input type="checkbox" name="service" value="Lens restoration"><span><strong>Lens restoration</strong><small>Headlight and taillight clarity</small></span><i aria-hidden="true"></i></label></fieldset><label class="brief-label" for="vehicle">Vehicle (optional)</label><input id="vehicle" name="vehicle" placeholder="Make and model" maxlength="100"><label class="brief-label" for="notes">Anything else? (optional)</label><textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="Areas that need extra attention"></textarea><div class="brief-summary"><span id="brief-count" aria-live="polite">1 service selected</span><button class="button" type="submit">Save detail plan <span aria-hidden="true">↓</span></button></div><p class="brief-disclaimer">Save a local text file. No request is sent and no booking is confirmed. Pricing and contact details are not yet published.</p><p id="brief-status" role="status"></p></form></div></section>
   </main>
   <dialog id="lamp-dialog" aria-labelledby="lamp-title">
     <form method="dialog"><button aria-label="Close restoration details">×</button></form>
@@ -182,7 +188,7 @@
   </dialog>
   <footer class="shell footer">
     <a class="wordmark" href="#top"><span>GREG’S</span> DETAILS<span class="dot" aria-hidden="true"></span></a>
-    <p>Campaign visuals are illustrative.</p>
+    <p>Automotive detailing · Campaign visuals are illustrative.</p>
     <a href="#top">Back to top ↑</a>
   </footer>
 </body>
