@@ -78,3 +78,6 @@ Existing static root layout (index.html, styles.css, script.js, depth.css, depth
 
 ## 18. Experience
 Option B: cinematic film and images, approved for reuse of the supplied Mercedes assets. Keep the existing desktop/phone video variants, scroll-scrubbing and poster fallback. No new paid generation. The four-plane introduction uses the existing studio still; five story beats cover arrival, rear lamp, cabin, bonnet approach and paint correction. Finish with the full-car still. Use a lightweight canvas atmosphere rather than adding a WebGL dependency to the existing static site. The service-selection panel creates a local brief; it does not transmit a booking until a verified contact is available. The approved destination remains GitHub Pages.
+
+## Creative revision
+Viewer feedback: the previous layout looked boring. Avoid boxed, undersized hero media, repeated text-heavy section skeletons, schematic cabin graphics when real project imagery exists, and large dead areas between the subject and mobile copy. Use the existing film as the scene environment, bold short editorial headlines, actual service photography, inspection-style framing, and responsive contrast. Preserve all original media and the local-only detail planner.
