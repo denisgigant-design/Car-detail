@@ -48,3 +48,14 @@
 }
 @media(max-height:510px) and (orientation:landscape){:root{--header:46px}.story-top{top:58px}.story-copy h1{font-size:clamp(2.7rem,12svh,4rem)}.story-copy .eyebrow{font-size:.55rem;margin-bottom:5px}.film-inner{width:177.78svh;transform:translateY(0)}.story-bottom{bottom:8px}.story-aside{display:none}.scroll-label .scroll-arrow{height:25px;width:23px;font-size:15px}.mobile-description{display:none}}
 @media(prefers-reduced-motion:reduce){.scroll-arrow{animation:none!important}.impact-visual{transform:none!important}}
+
+/* Final framing review: avoid clipping the vehicle and keep mobile copy close to the scene. */
+@media(min-width:781px) and (min-height:511px){.film-inner{width:min(100vw,177.78svh)}.story-copy h1{font-size:clamp(4rem,min(9.4vw,14svh),10rem)}}
+@media(max-width:780px) and (orientation:portrait){
+ .story-top{top:calc(var(--header) + clamp(24px,6svh,64px))}
+ .film-inner{width:100vw;transform:translateY(-1svh)}
+ .cinema-atmosphere{opacity:.64;background:linear-gradient(180deg,#03090df0,#06151f48 40%,#03090d24 58%,#03090dec),url('img/hero.webp') center/cover no-repeat}
+ .story-bottom .mobile-description{position:absolute;bottom:calc(100% + clamp(22px,6svh,54px));left:0;margin:0}
+ .cinema-word{top:32%;-webkit-text-stroke:1px #91dbf02b}
+ .story-stage:after{background:linear-gradient(180deg,#03090f 0%,#03090f9c 15%,transparent 34%,transparent 65%,#03090f9c 85%,#03090f 100%)}
+}
