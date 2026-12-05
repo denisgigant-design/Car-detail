@@ -6,7 +6,8 @@ export const BEATS = Object.freeze([
   { title: 'See what the light reveals.', time: 9.6 },
   { title: 'Finish with precision.', time: 13.8 }
 ]);
-const anchors = [[0,.75], ...BEATS.map((b,i)=>[(i+.5)/BEATS.length,b.time]), [1,15]];
+// Hold the view for a short scroll interval while the virtual camera explores it.
+const anchors = [[0,.75],[.07,1.3],[.10,1.5],[.14,1.5],[.20,2.5],[.26,3.55],[.30,3.7],[.34,3.85],[.40,5.25],[.46,6.6],[.50,6.7],[.54,6.8],[.60,8.35],[.66,9.5],[.70,9.6],[.76,9.7],[.80,11.3],[.86,13.4],[.90,13.8],[.94,14],[1,15]];
 const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export function timeForProgress(p){
   p=clamp(p); for(let i=1;i<anchors.length;i++){
