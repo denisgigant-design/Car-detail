@@ -83,7 +83,7 @@
     const chapterPosition = orbit.frameTime === null || !orbit.video.duration
       ? progress : (Math.max(0, orbit.frameTime - rearStart) / (orbit.video.duration - rearStart - 1 / 24)) * 0.83;
     const breaks = [0.27, 0.67];
-    const index = chapterPosition < breaks[0] ? 0 : chapterPosition < breaks[1] ? 1 : 2;
+    const index = progress < breaks[0] ? 0 : progress < breaks[1] ? 1 : 2;
     pinIndex = index;
     const marker = chapters[index].querySelector('.hotspot');
     pin.setAttribute('aria-label', marker.textContent.trim());
@@ -96,13 +96,15 @@
     const mix = clamp((fraction - a[0]) / (b[0] - a[0]));
     const box = orbit.media.getBoundingClientRect();
     const stageBox = orbit.stage.getBoundingClientRect();
-    const scale = matchMedia('(orientation: portrait)').matches
+    const scale = getComputedStyle(orbit.poster).objectFit === 'contain'
       ? Math.min(box.width / 16, box.height / 9) : Math.max(box.width / 16, box.height / 9);
     const x = box.left - stageBox.left + box.width / 2 + (a[1] + mix * (b[1] - a[1]) - .5) * scale * 16;
     const y = box.top - stageBox.top + box.height / 2 + (a[2] + mix * (b[2] - a[2]) - .5) * scale * 9;
     pin.style.left = Math.max(24, Math.min(stageBox.width - 24, x)) + 'px';
     pin.style.top = y + 'px';
-    const boundary = Math.min(...breaks.map(point => Math.abs(chapterPosition - point)));
+    const synced = Math.abs(chapterPosition - progress) < .20 || progress > .83;
+    pin.style.visibility = synced ? '' : 'hidden';
+    const boundary = Math.min(...breaks.map(point => Math.abs(progress - point)));
     const opacity = 0.65 + 0.35 * clamp(boundary / 0.024);
     chapters.forEach((chapter, number) => {
       const visible = number === index;
