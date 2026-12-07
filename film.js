@@ -17,12 +17,12 @@ export function timeForProgress(p){
 }
 export function initFilm({video,story,desktopUrl,mobileUrl,poster,onBeat=()=>{},onProgress=()=>{}}){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile=matchMedia('(max-width: 768px), (pointer: coarse)');
+  const mobile=matchMedia('(max-width: 780px) and (orientation: portrait)');
   const controller=new AbortController(), signal=controller.signal;
-  let raf=0, objectUrl, ready=false, busy=false, pending=null, target=0, lastBeat=-1, disposed=false, failed=false;
+  let lastProgress=0, raf=0, objectUrl, ready=false, busy=false, pending=null, target=0, lastBeat=-1, disposed=false, failed=false;
   const state=(name)=>{video.dataset.state=name;poster?.setAttribute('data-film-state',name)};
   function fail(){if(disposed)return;failed=true;ready=false;busy=false;pending=null;state('fallback');video.style.opacity='0';if(poster)poster.style.opacity='1';}
-  function reveal(){if(failed||disposed)return;state('ready');video.style.opacity='1';if(poster)poster.style.opacity='0';}
+  function reveal(){if(failed||disposed)return;state('ready');onProgress(lastProgress,displayedProgress(lastProgress));video.style.opacity='1';if(poster)poster.style.opacity='0';}
   function seek(t){
     if(!ready||failed||disposed)return;
     t=clamp(t,0,Math.max(0,video.duration-1/24));target=t;
@@ -31,17 +31,23 @@ export function initFilm({video,story,desktopUrl,mobileUrl,poster,onBeat=()=>{},
     busy=true;
     try{video.currentTime=t}catch{fail()}
   }
+  function displayedProgress(p){
+    if(!ready||failed||video.dataset.state!=='ready')return p;
+    const t=video.currentTime;if(Math.abs(t-timeForProgress(p))<.055)return p;
+    for(let i=1;i<anchors.length;i++){const [a,x]=anchors[i-1],[b,y]=anchors[i];if(t<=y){return y===x?Math.max(a,Math.min(b,p)):a+(b-a)*clamp((t-x)/(y-x));}}
+    return 1;
+  }
   function update(){
     raf=0;if(disposed)return;
-    const r=story.getBoundingClientRect();const progress=clamp(-r.top/Math.max(1,r.height-innerHeight));
+    const r=story.getBoundingClientRect();const progress=clamp(-r.top/Math.max(1,r.height-story.querySelector('.story-stage').getBoundingClientRect().height));lastProgress=progress;
     const i=Math.min(BEATS.length-1,Math.floor(progress*BEATS.length));
     if(i!==lastBeat){lastBeat=i;onBeat(BEATS[i],i)}
-    onProgress(progress);target=timeForProgress(progress);seek(target);
+    onProgress(progress,displayedProgress(progress));target=timeForProgress(progress);seek(target);
   }
   const queue=()=>{if(!raf&&!disposed)raf=requestAnimationFrame(update)};
   const listen=(el,event,handler,opts={})=>el.addEventListener(event,handler,{...opts,signal});
   listen(window,'scroll',queue,{passive:true});listen(window,'resize',queue,{passive:true});
-  listen(video,'seeked',()=>{busy=false;if(pending!==null){const t=pending;pending=null;seek(t)}else if(video.readyState>=2)reveal()});
+  listen(video,'seeked',()=>{busy=false;onProgress(lastProgress,displayedProgress(lastProgress));if(pending!==null){const t=pending;pending=null;seek(t)}else if(video.readyState>=2)reveal()});
   listen(video,'loadeddata',()=>{if(!busy&&!video.seeking&&Math.abs(video.currentTime-target)<1/48)reveal()});
   listen(video,'error',fail);
   listen(reduced,'change',()=>{if(reduced.matches){controller.abort();dispose()}else queue()});
